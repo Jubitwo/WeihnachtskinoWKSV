@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtskino der Schule</title>
+<meta name="description" content="Kostenlose Weihnachtsfilme aus ARD, ZDF und KiKA – plus Weihnachtsquiz und Spiele für die Klasse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, verspielt, für Kollegium und Klassen – wie ein Kinoabend im Advent
+   IDEA: ein Kinoprogramm-Aushang auf dem Schulhof im Schnee: Filme als Kinokarten
+   PICTURE: Winternacht mit Tannen, Mond und einem Haus, in dem eine Leinwand leuchtet
+   COLOUR and TYPE: Tannengrün, Preiselbeerrot, Kerzengold; Yeseva One + Nunito
+   LAYOUT: Bühne oben, Programm mit Filtern, dann Spielesaal mit gemeinsamer Punktetafel */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0b1d17);--card:light-dark(#ffffff,#132b23);--ink:light-dark(#1b2a24,#f1eee6);
+--soft:light-dark(#5b6b64,#b7c4bd);--line:light-dark(#e3e0d8,#24453a);--pine:#0f4d3a;--pine2:#0a3328;
+--red:light-dark(#b5173a,#ff5a77);--gold:#e8b74a;--chip:light-dark(#eef3f0,#1a3a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:21px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* Navigation */
+nav{position:sticky;top:0;z-index:20;background:var(--pine2);color:#f6f1e4}
+nav .wrap{display:flex;gap:4px;align-items:center;padding:6px max(5vw,16px);overflow-x:auto}
+nav b{font-family:"Yeseva One",serif;font-weight:400;font-size:19px;margin-right:auto;white-space:nowrap;padding-right:14px}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;font-size:15px}
+nav a:hover{background:#ffffff1c}
+/* Bühne */
+.hero{position:relative;background:linear-gradient(#071a14,#0f3d30 70%,#164c3c);color:#f6f1e4;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{font-size:17px;max-width:34em;color:#dfe8e2}
+.count{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}
+.count div{background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:10px 14px;text-align:center;min-width:76px}
+.count strong{display:block;font-family:"Yeseva One",serif;font-weight:400;font-size:32px;color:var(--gold);line-height:1.1}
+.count span{font-size:13px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;border:0;font-weight:800;text-decoration:none;background:var(--red);color:#fff}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn.gold{background:var(--gold);color:#2b1d00}
+.btn.small{min-height:40px;padding:8px 14px;font-size:15px}
+.scene{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 30px #0008)}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* Filme */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.search{flex:1 1 220px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;font-size:16px}
+.meta{color:var(--soft);font-size:14px;margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.ticket{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 0 var(--line)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:96px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.ticket::before{left:-12px;clip-path:inset(0 0 0 50%)}.ticket::after{right:-12px;clip-path:inset(0 50% 0 0)}
+.tophead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;min-height:70px}
+.tophead h3{font-size:20px}
+.yr{color:var(--soft);font-size:14px;white-space:nowrap}
+.perf{border-top:2px dashed var(--line);margin:8px 0 2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.st{font-weight:800}.st.on{background:#d9f2e3;color:#0d5130}.st.soon{background:#fde9b8;color:#6a4700}.st.chk{background:#e8e6f5;color:#3c3470}.st.off{background:#f5dde2;color:#7b1630}
+.desc{font-size:15px;color:var(--soft);flex:1}
+.ticket .btn{align-self:flex-start}
+.empty{padding:30px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--soft)}
+.sources{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* Spiele */
+.games{background:var(--pine);color:#f6f1e4}
+.games .lead{color:#d5e3dc;max-width:46em}
+.board{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#0005;border-radius:18px;padding:12px;margin:20px 0}
+.team{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:14px;padding:6px 8px}
+.team input{width:9em;background:transparent;border:0;border-bottom:1px solid #fff5;color:#fff;font-weight:800;font-size:16px;padding:4px}
+.team .pts{font-family:"Yeseva One",serif;font-size:28px;color:var(--gold);min-width:1.6em;text-align:center}
+.round{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--pine2);font-weight:800;font-size:20px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;min-height:46px;padding:10px 16px;border-radius:14px;border:1px solid #ffffff40;background:transparent;color:#fff;font-weight:800}
+.tabs button[aria-selected=true]{background:#fff;color:var(--pine2)}
+.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,36px);margin-top:14px;min-height:380px}
+.panel[hidden]{display:none}
+.q{font-family:"Yeseva One",serif;font-size:clamp(24px,3.2vw,36px);line-height:1.2;margin:10px 0 20px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{min-height:64px;text-align:left;padding:14px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;font-weight:600}
+.opt.right{border-color:#1f9d5c;background:#d9f2e3;color:#0d3a22}.opt.wrong{border-color:var(--red);background:#f8dfe4;color:#5a0f22}
+.fact{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--chip);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:18px}
+.prog{color:var(--soft);font-size:14px}
+.rounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:10px}
+.rcard{min-height:110px;border-radius:18px;border:0;background:var(--chip);color:var(--ink);text-align:left;padding:16px;font-weight:800;font-size:18px}
+.rcard small{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:4px}
+.big{font-size:clamp(30px,5vw,54px);font-family:"Yeseva One",serif;line-height:1.15;text-align:center;margin:18px 0}
+.emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.ecard{min-height:150px;border-radius:18px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.ecard .e{font-size:40px;letter-spacing:4px}
+.ecard .a{font-weight:800;font-size:17px;visibility:hidden}
+.ecard.open .a{visibility:visible}
+.ring{width:150px;height:150px;margin:0 auto;display:block}
+.mode{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--red);color:#fff;font-weight:800}
+textarea{width:100%;min-height:140px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;font-size:16px}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.reveal{position:fixed;inset:0;z-index:50;background:#071a14e6;display:grid;place-items:center;padding:20px}
+.reveal[hidden]{display:none}
+.reveal div{background:var(--card);color:var(--ink);border-radius:24px;padding:30px;max-width:460px;width:100%;text-align:center}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:18px}
+.info article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.info p{margin:.4em 0 0;color:var(--soft);font-size:15px}
+footer{background:var(--pine2);color:#cfdcd5;font-size:14px}
+footer a{color:#fff}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:560px;margin:0 auto}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}nav b{display:none}.ticket::before,.ticket::after{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#snow{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Hauptnavigation"><div class="wrap">
+  <b>🎄 Weihnachtskino</b>
+  <a href="#filme">Filme</a><a href="#spiele">Spiele &amp; Quiz</a><a href="#wichteln">Wichteln</a><a href="#hinweise">Gut zu wissen</a>
+</div></nav>
+
+<header class="hero band">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>Weihnachtskino für unsere Schule</h1>
+      <p>Weihnachtsfilme, die man legal und kostenlos in den Mediatheken von ARD, ZDF und KiKA schauen kann – sortiert nach Klassenstufe. Dazu Quizrunden und Spiele für die letzten Schultage vor den Ferien.</p>
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="cta"><a class="btn gold" href="#filme">Zum Filmprogramm</a><a class="btn ghost" href="#spiele">Spiele starten</a></div>
+    </div>
+    <svg class="scene" viewBox="0 0 600 420" role="img" aria-label="Verschneites Dorf bei Nacht, in einem Haus leuchtet eine Kinoleinwand">
+      <defs>
+        <radialGradient id="moon" cx=".4" cy=".4"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#f1dd9a"/></radialGradient>
+        <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9dbe0"/></linearGradient>
+        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c6"/><stop offset="1" stop-color="#f3b94d"/></linearGradient>
+        <g id="tree"><path d="M0-70 L22-30 H10 L30 5 H14 L36 40 H-36 L-14 5 H-30 L-10-30 H-22Z" fill="#0b3b2c"/><path d="M0-70 L22-30 H10 L30 5 H14 L36 40 H0Z" fill="#082a20"/><path d="M-22-30 L0-50 L22-30 M-30 5 L0-18 L30 5 M-36 40 L0 14 L36 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><rect x="-5" y="40" width="10" height="14" fill="#4a2e1a"/></g>
+      </defs>
+      <circle cx="470" cy="80" r="44" fill="url(#moon)"/>
+      <circle cx="470" cy="80" r="66" fill="#fff6d0" opacity=".08"/>
+      <g fill="#fff"><circle cx="80" cy="50" r="2"/><circle cx="160" cy="28" r="1.5"/><circle cx="250" cy="70" r="2"/><circle cx="340" cy="34" r="1.5"/><circle cx="560" cy="150" r="1.5"/><circle cx="40" cy="140" r="1.5"/><circle cx="380" cy="120" r="1.2"/></g>
+      <path d="M0 300 C120 240 220 260 330 290 S520 250 600 270 V420 H0Z" fill="#dce9ec" opacity=".55"/>
+      <use href="#tree" transform="translate(70 262) scale(.8)"/><use href="#tree" transform="translate(130 250) scale(1.05)"/><use href="#tree" transform="translate(530 250) scale(.95)"/><use href="#tree" transform="translate(575 268) scale(.7)"/>
+      <!-- Haus mit Leinwand -->
+      <path d="M220 330 V220 L320 150 L420 220 V330Z" fill="#7a2232"/>
+      <path d="M320 150 L420 220 V330 H320Z" fill="#5d1726"/>
+      <path d="M205 228 L320 140 L435 228" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="250" y="232" width="140" height="78" rx="6" fill="#2b0e14"/>
+      <rect x="258" y="240" width="124" height="62" rx="4" fill="url(#glow)"/>
+      <path d="M300 260 l0 24 l20-12z" fill="#b5173a"/>
+      <rect x="356" y="170" width="20" height="36" fill="#5d1726"/><rect x="352" y="166" width="28" height="10" rx="4" fill="#fff"/>
+      <path d="M258 302 L200 420 H440 L382 302Z" fill="#f3b94d" opacity=".14"/>
+      <path d="M0 340 C140 300 260 330 360 345 S540 310 600 330 V420 H0Z" fill="url(#hill)"/>
+      <use href="#tree" transform="translate(470 330) scale(1.2)"/>
+      <g stroke="#e8b74a" stroke-width="2"><path d="M214 229 Q240 246 266 233 Q292 248 320 232 Q348 248 374 233 Q400 246 426 229" fill="none"/></g>
+      <g><circle cx="240" cy="240" r="4" fill="#ff5a77"/><circle cx="292" cy="242" r="4" fill="#e8b74a"/><circle cx="348" cy="242" r="4" fill="#7fe0a8"/><circle cx="400" cy="240" r="4" fill="#ff5a77"/></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="band" id="filme"><div class="wrap">
+  <h2>Das Filmprogramm</h2>
+  <p class="meta" style="font-size:16px;max-width:52em">Alle Filme sind gratis in öffentlich-rechtlichen Mediatheken. Mediatheken stellen Filme nur für eine begrenzte Zeit online; die Karte zeigt deshalb, ob ein Film schon da ist, ab wann er kommt oder ob man selbst nachsehen sollte. Stand der Recherche: 26.&nbsp;November&nbsp;2026.</p>
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Zielgruppe" id="fGroup"></div>
+    <div class="chips" role="group" aria-label="Mediathek" id="fSrc"></div>
+    <input class="search" id="fQ" type="search" placeholder="Film suchen …" aria-label="Film suchen">
+    <button class="chip" id="fNow" aria-pressed="false">Nur jetzt online</button>
+  </div>
+  <p class="meta" id="fMeta"></p>
+  <div class="grid" id="films"></div>
+  <h3 style="margin-top:34px">Selbst stöbern</h3>
+  <div class="sources">
+    <a class="btn small" href="https://www.ardmediathek.de/suche/Weihnachten" target="_blank" rel="noopener">ARD Mediathek: Weihnachten</a>
+    <a class="btn small" href="https://www.ardmediathek.de/suche/M%C3%A4rchen" target="_blank" rel="noopener">ARD Mediathek: Märchen</a>
+    <a class="btn small" href="https://www.zdf.de/suche?q=Weihnachten" target="_blank" rel="noopener">ZDF Mediathek: Weihnachten</a>
+    <a class="btn small" href="https://www.kika.de" target="_blank" rel="noopener">KiKA</a>
+    <a class="btn small" href="https://www.3sat.de" target="_blank" rel="noopener">3sat</a>
+    <a class="btn small" href="https://www.arte.tv/de/" target="_blank" rel="noopener">ARTE</a>
+  </div>
+</div></section>
+
+<section class="band games" id="spiele"><div class="wrap">
+  <h2>Spiele &amp; Quiz für die Klasse</h2>
+  <p class="lead">Gedacht für Beamer oder Smartboard: Die Klasse spielt in Teams, die Lehrkraft klickt. Die Punktetafel gilt für alle Spiele.</p>
+  <div class="board" id="board" aria-label="Punktetafel"></div>
+  <div class="tabs" role="tablist" aria-label="Spiele">
+    <button role="tab" aria-selected="true" data-p="pQuiz">Weihnachtsquiz</button>
+    <button role="tab" aria-selected="false" data-p="pTF">Wahr oder gelogen?</button>
+    <button role="tab" aria-selected="false" data-p="pEmo">Emoji-Filmrätsel</button>
+    <button role="tab" aria-selected="false" data-p="pAct">Weihnachts-Activity</button>
+  </div>
+  <div class="panel" id="pQuiz" role="tabpanel"></div>
+  <div class="panel" id="pTF" role="tabpanel" hidden></div>
+  <div class="panel" id="pEmo" role="tabpanel" hidden>
+    <h3>Welcher Weihnachtsfilm ist das?</h3>
+    <p class="prog">Die Teams raten, dann Karte antippen zum Aufdecken.</p>
+    <div class="emo" id="emo"></div>
+  </div>
+  <div class="panel" id="pAct" role="tabpanel" hidden>
+    <h3>Weihnachts-Activity</h3>
+    <p class="prog">Ein Kind zieht eine Karte und erklärt, spielt vor oder zeichnet an die Tafel – das eigene Team hat 60 Sekunden zum Raten. Tipp: Beim Beamer den Begriff kurz zeigen, während die anderen wegschauen, oder die Seite am Tablet nutzen.</p>
+    <div style="text-align:center;margin-top:16px">
+      <span class="mode" id="aMode">Erklären</span>
+      <div class="big" id="aWord">Karte ziehen!</div>
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="aArc" cx="50" cy="50" r="44" fill="none" stroke="var(--red)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0" transform="rotate(-90 50 50)"/><text id="aT" x="50" y="60" text-anchor="middle" font-size="28" font-weight="800" fill="currentColor">60</text></svg>
+      <div class="cta" style="justify-content:center">
+        <button class="btn" id="aDraw">Karte ziehen</button>
+        <button class="btn ghost" id="aHide">Begriff verdecken</button>
+        <button class="btn ghost" id="aStart">Zeit starten</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="wichteln"><div class="wrap">
+  <h2>Wichtel-Auslosung</h2>
+  <p class="meta" style="font-size:16px;max-width:50em">Namen eintragen (einer pro Zeile), auslosen, dann tippt jedes Kind auf seinen Namen und sieht geheim, wen es beschenkt. Niemand zieht sich selbst. Die Namen bleiben nur in diesem Browser.</p>
+  <textarea id="wNames" aria-label="Namen, einer pro Zeile" placeholder="Lena&#10;Mehmet&#10;Sofia&#10;Jonas"></textarea>
+  <div class="cta"><button class="btn" id="wGo">Auslosen</button><button class="btn ghost" id="wClear" style="color:var(--ink)">Alles löschen</button></div>
+  <p class="meta" id="wMsg"></p>
+  <div class="names" id="wList"></div>
+</div></section>
+
+<section class="band" id="hinweise" style="padding-top:0"><div class="wrap">
+  <h2>Gut zu wissen</h2>
+  <div class="info">
+    <article><h3>Zeigen im Unterricht</h3><p>Mediatheken sind für den privaten Abruf gedacht. Im eigenen Klassenverband im Unterricht gilt das Zeigen meist als unproblematisch. Für Vorführungen vor mehreren Klassen, Eltern oder Gästen (Aula, Schulfest) braucht es in der Regel eine Vorführlizenz. Im Zweifel beim Kreismedienzentrum nachfragen – dort gibt es auch Filme mit Schullizenz (SESAM).</p></article>
+    <article><h3>Nur in Deutschland</h3><p>Viele Filme sind nur mit einem Internetanschluss in Deutschland abrufbar. Im Schulnetz klappt das normalerweise; Downloads übers Handy-Hotspot verbrauchen viel Datenvolumen.</p></article>
+    <article><h3>Tageszeit beachten</h3><p>Filme ab 12 oder 16 Jahren zeigen manche Mediatheken erst abends. Die Märchen und Kinderfilme hier sind davon nicht betroffen.</p></article>
+    <article><h3>Vor der Stunde testen</h3><p>Links einmal vorher öffnen: Abrufzeiten ändern sich, und manchmal ist ein Film kurzzeitig weg und wenige Tage später wieder da. Mit der Taste F im Player läuft der Film im Vollbild.</p></article>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Zusammengestellt für unsere Schule · Alle Angaben ohne Gewähr · Filme und Rechte gehören den jeweiligen Sendern und Produktionsfirmen. Diese Seite verlinkt nur auf die offiziellen Mediatheken.</div></footer>
+
+<div class="reveal" id="wBox" hidden role="dialog" aria-modal="true" aria-labelledby="wWho"><div>
+  <p class="prog" id="wWho"></p><div class="big" id="wGift"></div>
+  <button class="btn" id="wClose">Verstanden – schließen</button>
+</div></div>
+
+<script>
+{
+/* ---------- Filmdaten ----------
+   url: direkter Link (falls bekannt), sonst wird eine Mediathek-Suche erzeugt.
+   from/until: Abrufzeitraum (JJJJ-MM-TT), soweit bekannt. ok:true = Verfügbarkeit recherchiert.
+   g: Zielgruppen  gs = Grundschule & Kl. 5/6, mit = Kl. 7–10, koll = Kollegium */
+const FILMS=[
+{t:"Drei Haselnüsse für Aschenbrödel",y:1973,src:"ARD",k:"Märchen-Klassiker",age:0,g:["gs","mit","koll"],min:82,ok:true,until:"2027-01-13",
+ url:"https://www.ardmediathek.de/video/einzelstuecke-fuer-fiktion/drei-haselnuesse-fuer-aschenbroedel/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLXNvcGhvcmEtMTFlNjBhNDUtMWE1Yi00MmQxLWJkOWItNTc0ZmEyYWU1MGE1",
+ d:"Aschenbrödel, drei Zaubernüsse, ein Prinz auf der Jagd und ganz viel Schnee – der Weihnachtsklassiker schlechthin."},
+{t:"Der kleine Lord",y:1980,src:"ARD",k:"Klassiker",age:6,g:["gs","mit","koll"],min:98,tv:"Das Erste, 25.12., 16:50 Uhr",
+ d:"Der fröhliche Cedric aus New York soll Erbe seines griesgrämigen Großvaters in England werden – und taut das Herz des alten Earls auf."},
+{t:"Weihnachten bei Hoppenstedts",y:1978,src:"ARD",k:"Komödie",age:6,g:["mit","koll"],min:25,tv:"Das Erste, 24.12., 13:00 Uhr",
+ d:"Loriots legendärer Sketch über eine Familie, bei der an Heiligabend alles schiefgeht. Kurz genug für eine Schulstunde."},
+{t:"Das Märchen vom Schwanensee",y:2025,src:"ARD",k:"Märchen",age:6,g:["gs","mit"],min:60,ok:true,
+ d:"Neue Folge der Reihe „Sechs auf einen Streich“: eine verzauberte Prinzessin, ein mutiger Prinz und Tschaikowskis berühmte Musik."},
+{t:"König Drosselbart",y:2008,src:"ARD",k:"Märchen",age:6,g:["gs","mit"],min:60,
+ d:"Die hochnäsige Prinzessin Isabella verspottet jeden Bewerber – bis sie einen Spielmann heiraten muss. Aus „Sechs auf einen Streich“."},
+{t:"Das Märchen vom goldenen Taler",y:2020,src:"ARD",k:"Märchen",age:6,g:["gs","mit"],min:60,tv:"Das Erste, Feiertagsprogramm",
+ d:"Ein Märchen über Gier, Mut und einen Taler, der mehr verspricht, als er hält."},
+{t:"Nussknacker und Mausekönig",src:"ARD",k:"Märchen",age:6,g:["gs"],tv:"Das Erste, 24.12., 7:35 Uhr",
+ d:"Nach E.T.A. Hoffmann: Maries Nussknacker erwacht in der Weihnachtsnacht zum Leben und kämpft gegen den Mausekönig."},
+{t:"Hänsel und Gretel",src:"ARD",k:"Märchen",age:6,g:["gs"],tv:"Das Erste, 24.12., 8:35 Uhr",
+ d:"Zwei Geschwister im tiefen Wald, ein Lebkuchenhaus und eine Hexe, die nichts Gutes im Schilde führt."},
+{t:"Das Wasser des Lebens",src:"ARD",k:"Märchen",age:6,g:["gs"],tv:"Das Erste, 24.12., 10:05 Uhr",
+ d:"Drei Prinzen suchen das Wasser des Lebens für ihren kranken Vater – nur einer hat ein gutes Herz."},
+{t:"Die Prinzessin aus Glas",src:"ARD",k:"Märchen",age:6,g:["gs","mit"],tv:"Das Erste, 25.12., 14:10 Uhr",
+ d:"Märchenfilm aus dem Feiertagsprogramm des Ersten. Meist schon einige Tage vor der Ausstrahlung in der Mediathek."},
+{t:"Abenteuer Weihnachten – Familie kann nie groß genug sein",src:"ARD",k:"Familienfilm",age:6,g:["mit","koll"],min:88,ok:true,until:"2026-12-25",tv:"Das Erste, 24.12., 17:00 Uhr",
+ d:"Turbulente Familienkomödie rund ums Fest – für alle, die Weihnachten mit vielen Verwandten kennen."},
+{t:"Weihnachtsüberraschung(en)",src:"ARD",k:"Komödie",age:6,g:["koll"],min:89,ok:true,until:"2026-12-21",tv:"Das Erste, 24.12., 20:15 Uhr",
+ d:"Krankenschwester Nora freut sich auf ihren ersten Weihnachtsurlaub seit Jahren – doch dann kommt alles anders. Mit Omas Eierlikör."},
+{t:"Krauses Fest",src:"ARD",k:"Komödie",age:6,g:["koll"],ok:true,until:"2026-12-24",
+ url:"https://www.ardmediathek.de/video/krause/krauses-fest/rbb/Y3JpZDovL3JiYl9kODQ4ZWFhYi05NzAwLTQyZWItOTM1ZC0yNmM1Zjg3Njk3MDdfcHVibGljYXRpb24",
+ d:"Horst Krause und seine Schwestern feiern Weihnachten in Brandenburg – gemütlich, schrullig, herrlich trocken."},
+{t:"Ein Ort, der sich Zuhause nennt",src:"ARD",k:"Drama, Zweiteiler",age:12,g:["koll"],from:"2026-12-18",tv:"Das Erste, 25.12., 20:15 Uhr",
+ d:"Zweiteiliger Feiertagsfilm im Ersten – etwas für den Abend nach der letzten Konferenz."},
+{t:"Beutolomäus und der geheime Weihnachtswunsch",src:"KiKA",via:"ARD",k:"Kinderfilm",age:0,g:["gs"],min:60,ok:true,
+ d:"Der freche Geschenkesack Beutolomäus will einem Kind einen ganz geheimen Weihnachtswunsch erfüllen."},
+{t:"Weihnachten in Sommerby",y:2026,src:"KiKA",via:"ZDF",k:"Familienfilm",age:6,g:["gs","mit"],from:"2026-11-06",ok:true,
+ d:"Neu bei KiKA: Weihnachtsabenteuer bei Oma Inge an der Schlei, nach den beliebten Sommerby-Büchern von Kirsten Boie."},
+{t:"Niko 3 – Reise zu den Polarlichtern",src:"ZDF",k:"Animation",age:0,g:["gs"],from:"2026-12-10",ok:true,tv:"ZDF, 24.12., 8:55 Uhr",
+ d:"Rentier Niko und seine Freunde suchen in Lappland den verschwundenen Schlitten des Weihnachtsmanns."},
+{t:"Der magische Apfel",y:2026,src:"ZDF",k:"Märchen",age:6,g:["gs","mit"],from:"2026-12-11",ok:true,tv:"ZDF, 24.12., 15:00 Uhr",
+ d:"Die Heilerin Hannah stellt sich mit Prinz Albert und ihrer Freundin Dália einer machthungrigen Priesterin entgegen."},
+{t:"Die Vogelscheuchenhochzeit",src:"ZDF",k:"Animation",age:0,g:["gs"],from:"2026-12-17",ok:true,tv:"ZDF, 24.12., 7:20 Uhr",
+ d:"Kurzer Animationsfilm nach Julia Donaldson und Axel Scheffler: Herbert sucht Blumen für die Hochzeit mit Betti – und gerät ins Abenteuer."},
+{t:"Tafiti – Ab durch die Wüste",y:2026,src:"KiKA",via:"ZDF",k:"Animation",age:0,g:["gs"],from:"2026-11-27",ok:true,
+ d:"Erdmännchen Tafiti und Pinselohrschwein Pinsel ziehen durch Savanne und Wüste, um Tafitis Großvater zu retten. Kein Weihnachtsfilm, aber ein schöner Ferienfilm."},
+{t:"Pettersson und Findus – Das schönste Weihnachten überhaupt",y:2016,src:"ZDF",k:"Kinderfilm",age:0,g:["gs"],
+ d:"Pettersson hat sich den Fuß verletzt, der Schnee liegt meterhoch – und Kater Findus will trotzdem das schönste Fest aller Zeiten."},
+{t:"Hexe Lilli rettet Weihnachten",y:2017,src:"KiKA",via:"ARD",k:"Kinderfilm",age:6,g:["gs"],
+ d:"Lilli zaubert aus Versehen Knecht Ruprecht in die Gegenwart – und der hat ganz eigene Vorstellungen von Weihnachten."},
+{t:"Mitten in der Winternacht",y:2013,src:"KiKA",via:"ARD",k:"Familienfilm",age:6,g:["gs"],tv:"KiKA, 24.12., 15:00 Uhr",
+ d:"Weihnachtlicher KiKA-Familienfilm, der jedes Jahr an Heiligabend läuft."},
+{t:"Paule und das Krippenspiel",src:"KiKA",via:"ARD",k:"Kinderfilm",age:0,g:["gs"],
+ d:"Paule und seine Freunde proben das Krippenspiel – und erzählen dabei die Weihnachtsgeschichte neu."},
+{t:"Löwenzahn – Das Weihnachtsabenteuer",src:"ZDF",k:"Kinderfilm",age:0,g:["gs"],min:72,
+ d:"Weihnachtsabenteuer aus der Welt von Löwenzahn – mit viel Wissen zum Mitnehmen."},
+{t:"Zwei an Weihnachten",y:2026,src:"ZDF",k:"Liebesfilm",age:12,g:["koll"],from:"2026-11-13",ok:true,tv:"ZDF, 29.11., 20:15 Uhr",
+ d:"Toni wagt kurz vor Weihnachten einen letzten Versuch, seine Jugendliebe Selma zurückzugewinnen."},
+{t:"Süßer die Lügen nie klingen",y:2026,src:"ZDF",k:"Komödie",age:12,g:["koll"],from:"2026-11-13",ok:true,tv:"ZDF, 6.12., 20:15 Uhr",
+ d:"Zwei Familien, ein Bergchalet, alte Gefühle und gut gehütete Geheimnisse."},
+{t:"Ein Ticket zur Bescherung",y:2026,src:"ZDF",k:"Komödie",age:12,g:["koll"],from:"2026-11-13",ok:true,tv:"ZDF, 7.12., 20:15 Uhr",
+ d:"Neun gestrandete Reisende verbringen an Heiligabend eine unerwartete Nacht miteinander."}
+];
+const SRC={ARD:"ARD Mediathek",ZDF:"ZDF Mediathek",KiKA:"KiKA"};
+const GROUPS=[["all","Alle"],["gs","Grundschule & Kl. 5/6"],["mit","Kl. 7–10"],["koll","Fürs Kollegium"]];
+const today=new Date();today.setHours(0,0,0,0);
+const dt=s=>{const[a,b,c]=s.split("-");return new Date(+a,b-1,+c)};
+const de=s=>{const d=dt(s);return d.getDate()+"."+(d.getMonth()+1)+"."};
+const status=f=>{
+  if(f.from&&dt(f.from)>today)return["soon","ab "+de(f.from)];
+  if(f.until&&dt(f.until)<today)return["off","gerade nicht online"];
+  if(f.ok||f.url)return["on",f.until?"online bis "+de(f.until):"jetzt online"];
+  return["chk","Verfügbarkeit prüfen"];
+};
+const link=f=>{
+  if(f.url)return{h:f.url,l:"Jetzt ansehen"};
+  const m=f.via||f.src,q=encodeURIComponent(f.t);
+  return m==="ZDF"?{h:"https://www.zdf.de/suche?q="+q,l:"In der ZDF Mediathek öffnen"}:{h:"https://www.ardmediathek.de/suche/"+q,l:"In der ARD Mediathek öffnen"};
+};
+let fG="all",fS="all",fNow=false;
+const chipRow=(el,items,cur,set)=>{el.innerHTML=items.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;set(b.dataset.v);el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}};
+chipRow(document.getElementById("fGroup"),GROUPS,fG,v=>fG=v);
+chipRow(document.getElementById("fSrc"),[["all","Alle Sender"],["ARD","ARD"],["ZDF","ZDF"],["KiKA","KiKA"]],fS,v=>fS=v);
+const fQ=document.getElementById("fQ"),fBtn=document.getElementById("fNow");
+fQ.oninput=()=>render();
+fBtn.onclick=()=>{fNow=!fNow;fBtn.setAttribute("aria-pressed",fNow);render()};
+const order={on:0,soon:1,chk:2,off:3};
+function render(){
+  const q=fQ.value.trim().toLowerCase();
+  const list=FILMS.filter(f=>(fG==="all"||f.g.includes(fG))&&(fS==="all"||f.src===fS)&&(!q||(f.t+" "+f.d+" "+f.k).toLowerCase().includes(q))&&(!fNow||status(f)[0]==="on"))
+    .sort((a,b)=>order[status(a)[0]]-order[status(b)[0]]);
+  document.getElementById("fMeta").textContent=list.length+" von "+FILMS.length+" Filmen";
+  document.getElementById("films").innerHTML=list.length?list.map(f=>{const[s,sl]=status(f),L=link(f);
+    return `<article class="ticket"><div class="tophead"><h3>${f.t}</h3><span class="yr">${f.y||""}</span></div>
+    <div class="tags"><span class="tag st ${s}">${sl}</span><span class="tag">${SRC[f.src]}</span><span class="tag">ab ${f.age} J.</span>${f.min?`<span class="tag">${f.min} Min.</span>`:""}</div>
+    <div class="perf"></div><p class="desc">${f.d}</p>
+    <p class="meta" style="margin:0">${f.k}${f.tv?" · im TV: "+f.tv:""}</p>
+    <a class="btn small" href="${L.h}" target="_blank" rel="noopener">${L.l} ↗</a></article>`}).join("")
+    :`<div class="empty">Kein Film passt zu diesen Filtern. Filter zurücksetzen oder anders suchen.</div>`;
+}
+render();
+
+/* ---------- Countdown ---------- */
+function tick(){
+  const now=new Date();let x=new Date(now.getFullYear(),11,24);
+  if(now>new Date(now.getFullYear(),11,26,23,59))x=new Date(now.getFullYear()+1,11,24);
+  const ms=x-now,el=document.getElementById("count");
+  if(ms<=0){el.innerHTML=`<div><strong>Frohe</strong><span>Weihnachten!</span></div>`;return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  el.innerHTML=[[d,"Tage"],[h,"Stunden"],[m,"Minuten"]].map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join("")+`<div style="align-self:center;border:0;background:none;text-align:left">bis<br>Heiligabend</div>`;
+}
+tick();setInterval(tick,30000);
+
+/* ---------- Schnee ---------- */
+const cv=document.getElementById("snow"),cx=cv.getContext("2d");let flakes=[];
+const size=()=>{cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;flakes=Array.from({length:Math.round(cv.width/9)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.4+.6,s:Math.random()*.6+.3,w:Math.random()*6}))};
+const snowRO=new ResizeObserver(size);snowRO.observe(cv);
+(function fall(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle="rgba(255,255,255,.85)";
+  for(const f of flakes){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.3;if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(fall)})();
+
+/* ---------- Punktetafel ---------- */
+let teams=[{n:"Team Rentier",p:0},{n:"Team Schneemann",p:0}];
+try{const s=JSON.parse(localStorage.getItem("wk-teams"));if(Array.isArray(s)&&s.length)teams=s}catch(e){}
+const save=()=>{try{localStorage.setItem("wk-teams",JSON.stringify(teams))}catch(e){}};
+const board=document.getElementById("board");
+function drawBoard(){
+  board.innerHTML=teams.map((t,i)=>`<div class="team"><input data-i="${i}" value="" aria-label="Teamname ${i+1}"><button class="round" data-i="${i}" data-d="-1" aria-label="Punkt abziehen">−</button><span class="pts">${t.p}</span><button class="round" data-i="${i}" data-d="1" aria-label="Punkt geben">+</button></div>`).join("")
+   +`<button class="btn small gold" id="tAdd" ${teams.length>=4?"disabled":""}>+ Team</button>${teams.length>2?`<button class="btn small ghost" id="tDel">− Team</button>`:""}<button class="btn small ghost" id="tReset">Punkte auf 0</button>`;
+  board.querySelectorAll("input").forEach(inp=>inp.value=teams[inp.dataset.i].n);
+}
+board.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.d){teams[b.dataset.i].p+=+b.dataset.d}
+  else if(b.id==="tAdd")teams.push({n:["Team Lebkuchen","Team Wichtel"][teams.length-2]||"Team",p:0});
+  else if(b.id==="tDel")teams.pop();
+  else if(b.id==="tReset")teams.forEach(t=>t.p=0);
+  save();drawBoard()};
+board.oninput=e=>{if(e.target.dataset.i){teams[e.target.dataset.i].n=e.target.value;save()}};
+drawBoard();
+
+/* ---------- Tabs ---------- */
+const tabs=document.querySelectorAll("[role=tab]");
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>{x.setAttribute("aria-selected",x===t);document.getElementById(x.dataset.p).hidden=x!==t})});
+
+/* ---------- Quiz ---------- */
+const QUIZ=[
+{n:"Weihnachten weltweit",i:"🌍",q:[
+["In welchem Land gehen viele Familien an Weihnachten zu einer Fast-Food-Kette und essen frittiertes Hähnchen?",["Japan","Brasilien","Kanada","Norwegen"],0,"In Japan ist „Kentucky for Christmas“ seit einer Werbekampagne in den 1970ern Kult – viele bestellen Wochen vorher."],
+["Wer bringt in Italien am 6. Januar die Geschenke?",["Die Hexe Befana","Der Weihnachtsbär","Das Christkind","Drei Elfen"],0,"Die Befana fliegt auf ihrem Besen und bringt braven Kindern Süßes – unartigen ein Stück Kohle (meist aus Zucker)."],
+["Woher kommt der riesige Weihnachtsbaum, der jedes Jahr auf dem Trafalgar Square in London steht?",["Aus Norwegen – als Dankeschön","Aus einem Londoner Park","Aus Kanada","Aus dem Schwarzwald"],0,"Oslo schenkt London den Baum seit 1947 als Dank für die Hilfe im Zweiten Weltkrieg."],
+["Was ist der „Caga Tió“ in Katalonien?",["Ein Holzscheit, das Süßigkeiten „ausscheidet“, wenn Kinder draufklopfen","Ein Weihnachtskuchen","Ein Tanz","Ein Rentier"],0,"Der Holzklotz bekommt ein Gesicht und eine Decke, wird gefüttert – und an Weihnachten mit Stöcken beklopft, bis Geschenke darunter liegen."],
+["Wie viele Weihnachtsgesellen besuchen in Island die Kinder?",["13","1","7","24"],0,"Die 13 Jólasveinar kommen nacheinander und heißen z. B. Türenknaller oder Wurstschnapper."],
+["Welche Jahreszeit ist an Weihnachten in Australien?",["Sommer","Winter","Herbst","Regenzeit"],0,"Viele Australier feiern mit Grillen am Strand – der Weihnachtsmann surft manchmal sogar."],
+["Welches Lichterfest feiert man in Schweden am 13. Dezember?",["Luciafest","Sankt Martin","Diwali","Chanukka"],0,"Ein Mädchen trägt einen Kranz mit Kerzen auf dem Kopf, dazu gibt es Safrangebäck."],
+["Wie kommt Sinterklaas in den Niederlanden an?",["Mit dem Dampfschiff aus Spanien","Mit dem Schlitten vom Nordpol","Mit dem Zug aus Berlin","Mit dem Heißluftballon"],0,"Seine Ankunft Mitte November wird live im Fernsehen übertragen."]]},
+{n:"Bräuche & Geschichte",i:"🕯️",q:[
+["Was bedeutet das Wort „Advent“?",["Ankunft","Kerze","Warten","Geschenk"],0,"Es kommt vom lateinischen „adventus“ – man wartet auf die Ankunft von Jesus."],
+["Der erste Adventskranz (1839, Hamburg) hatte …",["über 20 Kerzen","genau 4 Kerzen","1 Kerze","100 Kerzen"],0,"Johann Hinrich Wichern baute ihn aus einem Wagenrad: kleine rote Kerzen für Werktage, große weiße für Sonntage."],
+["In welchem Land wurde „Stille Nacht“ zum ersten Mal gesungen?",["Österreich","Deutschland","Schweiz","Italien"],0,"1818 in Oberndorf bei Salzburg – heute gibt es das Lied in über 300 Sprachen."],
+["An welchem Tag ist Nikolaus?",["6. Dezember","1. Dezember","13. Dezember","24. Dezember"],0,"Der heilige Nikolaus war Bischof von Myra, in der heutigen Türkei."],
+["Was ist ein „Striezel“?",["Ein alter Name für den Christstollen","Ein Schlitten","Ein Weihnachtself","Eine Mütze"],0,"Daher hat der Dresdner Striezelmarkt seinen Namen – einer der ältesten Weihnachtsmärkte Deutschlands."],
+["Woraus war Lametta ursprünglich?",["Aus Metall","Aus Plastik","Aus Papier","Aus Zucker"],0,"Früher aus hauchdünnem, versilbertem Metall – heute meist aus Kunststoff."],
+["Wann leuchteten die ersten elektrischen Lichter an einem Weihnachtsbaum?",["1882","1782","1952","1999"],0,"Ein Mitarbeiter von Thomas Edison schmückte seinen Baum in New York mit 80 Glühbirnen."],
+["Wer machte das Christkind als Gabenbringer bekannt?",["Martin Luther","Johann Sebastian Bach","Kaiser Karl der Große","Albert Einstein"],0,"Luther wollte, dass die Kinder ihre Geschenke nicht vom Heiligen Nikolaus, sondern vom „Heiligen Christ“ bekommen."]]},
+{n:"Natur & Wissenschaft",i:"❄️",q:[
+["Welche Rentiere tragen ein Geweih?",["Männchen und Weibchen","Nur Männchen","Nur Weibchen","Keine"],0,"Die Männchen werfen ihr Geweih im Frühwinter ab – die Rentiere am Schlitten im Dezember sind also wohl Weibchen!"],
+["Wie viele Arme hat ein Schneekristall meistens?",["6","4","5","8"],0,"Das liegt am Aufbau der Wassermoleküle im Eis."],
+["Aus welchem Land stammt der Weihnachtsstern?",["Mexiko","China","Schweden","Ägypten"],0,"Dort wächst er als Strauch, der mehrere Meter hoch werden kann."],
+["Was ist das Rote am Weihnachtsstern?",["Blätter","Blüten","Früchte","Farbe vom Gärtner"],0,"Es sind Hochblätter. Die eigentlichen Blüten sind die kleinen gelben Knubbel in der Mitte."],
+["Welcher Weihnachtsbaum wird in Deutschland am häufigsten gekauft?",["Nordmanntanne","Kiefer","Palme","Birke"],0,"Sie nadelt wenig und piekst nicht – deshalb ist sie der klare Favorit."],
+["Wann ist bei uns der kürzeste Tag des Jahres?",["Um den 21. Dezember","Am 1. Januar","Am 24. Dezember","Am 1. November"],0,"Wintersonnenwende: Danach werden die Tage wieder länger."],
+["Welche Farbe haben Rentieraugen im Winter?",["Blau","Rot","Gold","Grün"],0,"Im Sommer schimmern sie golden, im dunklen Winter blau – so sehen die Tiere besser."],
+["Was ist eine Mistel?",["Eine Pflanze, die auf Bäumen wächst","Ein Vogel","Ein Gebäck","Ein Stern"],0,"Sie holt sich Wasser vom Baum, macht aber selbst Fotosynthese. Unter dem Mistelzweig küsst man sich – sagt der Brauch."]]},
+{n:"Film & Fernsehen",i:"🎬",q:[
+["Wie heißt Aschenbrödels Pferd?",["Juráček","Rosalie","Fury","Iltschi"],0,"Rosalie ist die Eule! Gedreht wurde unter anderem am Schloss Moritzburg bei Dresden."],
+["In welcher Stadt wächst „Der kleine Lord“ auf?",["New York","London","Paris","Hamburg"],0,"Erst später zieht Cedric zu seinem Großvater nach England."],
+["Wohin fliegt die Familie in „Kevin – Allein zu Haus“?",["Paris","Florida","Rom","Tokio"],0,"Kevin bleibt allein zurück und verteidigt das Haus gegen zwei Einbrecher."],
+["Wie heißt der Hund des Grinch?",["Max","Bello","Rex","Rudi"],0,"Max muss sogar als Rentier verkleidet den Schlitten ziehen."],
+["Was bekommt der Junge im „Polarexpress“ als erstes Geschenk?",["Ein Glöckchen","Eine Lok","Eine Mütze","Einen Teddy"],0,"Nur wer an Weihnachten glaubt, kann das Glöckchen klingeln hören."],
+["Wer sagt bei Loriot „Früher war mehr Lametta“?",["Opa Hoppenstedt","Der Weihnachtsmann","Dicki Hoppenstedt","Ein Briefträger"],0,"Der Satz ist bis heute ein Lieblingsspruch zu Weihnachten."],
+["Wie viele Geister besuchen Scrooge in „Eine Weihnachtsgeschichte“ (ohne Marley)?",["3","1","5","12"],0,"Die Geister der vergangenen, der gegenwärtigen und der zukünftigen Weihnacht."],
+["Wer komponierte die Musik zum Ballett „Der Nussknacker“?",["Tschaikowski","Mozart","Beethoven","Bach"],0,"Der „Tanz der Zuckerfee“ daraus kennt fast jeder."]]}];
+const pQ=document.getElementById("pQuiz");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function quizHome(){
+  pQ.innerHTML=`<h3>Wähle eine Quizrunde</h3><p class="prog">Je 8 Fragen. Teams beraten sich, dann wird geklickt – Punkte oben vergeben.</p>
+  <div class="rounds">${QUIZ.map((r,i)=>`<button class="rcard" data-r="${i}">${r.i} ${r.n}<small>8 Fragen</small></button>`).join("")}<button class="rcard" data-r="mix">🎁 Bunte Mischung<small>10 zufällige Fragen</small></button></div>`;
+  pQ.querySelectorAll(".rcard").forEach(b=>b.onclick=()=>{const r=b.dataset.r;
+    const qs=r==="mix"?shuffle(QUIZ.flatMap(x=>x.q)).slice(0,10):shuffle(QUIZ[r].q);
+    play(qs,r==="mix"?"Bunte Mischung":QUIZ[r].n,0,0)});
+}
+function play(qs,name,i,score){
+  if(i>=qs.length){pQ.innerHTML=`<div class="big">Runde geschafft! 🎉</div><p style="text-align:center">${score} von ${qs.length} Fragen richtig beim ersten Tipp.</p><div class="cta" style="justify-content:center"><button class="btn" id="qBack">Neue Runde wählen</button></div>`;pQ.querySelector("#qBack").onclick=quizHome;return}
+  const[q,o,c,f]=qs[i],opts=shuffle(o.map((t,k)=>({t,ok:k===c})));
+  pQ.innerHTML=`<p class="prog">${name} · Frage ${i+1} von ${qs.length}</p><p class="q">${q}</p>
+   <div class="opts">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${"ABCD"[k]}) ${x.t}</button>`).join("")}</div><div id="qF"></div>
+   <div class="row"><button class="btn ghost small" id="qBack" style="color:var(--ink)">Runde beenden</button><button class="btn" id="qNext" hidden>Nächste Frage →</button></div>`;
+  let done=false;
+  pQ.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(done)return;done=true;const x=opts[b.dataset.k];
+    if(x.ok)score++;
+    pQ.querySelectorAll(".opt").forEach((y,k)=>{if(opts[k].ok)y.classList.add("right")});if(!x.ok)b.classList.add("wrong");
+    pQ.querySelector("#qF").innerHTML=`<div class="fact"><b>${x.ok?"Richtig!":"Leider nicht."}</b> ${f}</div>`;
+    pQ.querySelector("#qNext").hidden=false});
+  pQ.querySelector("#qNext").onclick=()=>play(qs,name,i+1,score);
+  pQ.querySelector("#qBack").onclick=quizHome;
+}
+quizHome();
+
+/* ---------- Wahr oder gelogen ---------- */
+const TF=[
+["Coca-Cola hat den rot gekleideten Weihnachtsmann erfunden.",false,"Rote Weihnachtsmänner gab es schon lange vorher auf Bildern und Postkarten. Die Werbung ab 1931 hat ihn nur weltberühmt gemacht."],
+["Rudolph mit der roten Nase wurde 1939 für ein Kaufhaus erfunden.",true,"Ein Werbetexter schrieb die Geschichte für ein Malbuch, das ein US-Kaufhaus an Kinder verschenkte."],
+["„Jingle Bells“ war das erste Lied, das im Weltall gespielt wurde.",true,"1965 spielten zwei Astronauten es an Bord von Gemini 6 – auf einer Mundharmonika und mit Glöckchen."],
+["Schnee ist weiß, weil Schneeflocken aus weißem Eis bestehen.",false,"Eis ist eigentlich durchsichtig. Die vielen Kristallflächen werfen das Licht in alle Richtungen – darum sieht Schnee weiß aus."],
+["Schoko-Weihnachtsmänner werden oft schon im Sommer hergestellt.",true,"Damit Millionen davon rechtzeitig in den Läden stehen, beginnt die Produktion schon in der warmen Jahreszeit."],
+["Den geschmückten Weihnachtsbaum gab es genau so schon bei den alten Römern.",false,"Die Römer schmückten zwar mit Zweigen, der Weihnachtsbaum wurde aber erst vor etwa 500 Jahren bei uns üblich."],
+["In Deutschland werden jedes Jahr über 20 Millionen Weihnachtsbäume verkauft.",true,"Es sind etwa 23 bis 25 Millionen – die meisten davon Nordmanntannen."],
+["Ein Weihnachtsbaum wächst bis zur Verkaufsgröße etwa 8 bis 12 Jahre.",true,"Also ungefähr so lange, wie ihr schon auf der Welt seid!"],
+["Der 24. Dezember ist in Deutschland ein gesetzlicher Feiertag.",false,"Heiligabend ist kein gesetzlicher Feiertag – das sind erst der 25. und 26. Dezember."],
+["Die Deutsche Post beantwortet Briefe an den Weihnachtsmann.",true,"In mehreren Weihnachtspostfilialen, zum Beispiel in Himmelpfort, beantworten Helferinnen und Helfer jedes Jahr sehr viele Kinderbriefe."],
+["Lebkuchen heißen so, weil man sie früher nur einmal im Leben essen durfte.",false,"Der Name kommt vermutlich vom lateinischen „libum“ (Fladen) oder von „Laib“."],
+["Rentiere sind gute Schwimmer.",true,"Auf ihren Wanderungen durchqueren sie sogar breite Flüsse. Fliegen können sie allerdings nicht."],
+["Das Lied „O Tannenbaum“ war in einer älteren Fassung ein trauriges Liebeslied.",true,"Darin ging es um eine untreue Geliebte. Erst später wurde daraus das Weihnachtslied."],
+["Am Nordpol gibt es eine Stadt, in der der Weihnachtsmann offiziell wohnt.",false,"Am Nordpol ist nur Meereis. Finnland wirbt aber mit einem Weihnachtsmanndorf in Rovaniemi am Polarkreis."]];
+const pT=document.getElementById("pTF");
+function tf(order,i){
+  if(i>=order.length){pT.innerHTML=`<div class="big">Alle Aussagen geschafft! 🦌</div><div class="cta" style="justify-content:center"><button class="btn" id="tAgain">Nochmal mischen</button></div>`;pT.querySelector("#tAgain").onclick=()=>tf(shuffle(TF),0);return}
+  const[s,ok,f]=order[i];
+  pT.innerHTML=`<p class="prog">Aussage ${i+1} von ${order.length} – erst abstimmen lassen (Daumen hoch / runter), dann klicken.</p><p class="q">${s}</p>
+  <div class="opts"><button class="opt" data-v="1">👍 Wahr</button><button class="opt" data-v="0">🤥 Gelogen</button></div><div id="tF"></div>
+  <div class="row"><span></span><button class="btn" id="tNext" hidden>Weiter →</button></div>`;
+  let done=false;
+  pT.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(done)return;done=true;const right=(b.dataset.v==="1")===ok;
+    pT.querySelectorAll(".opt").forEach(y=>{if((y.dataset.v==="1")===ok)y.classList.add("right")});if(!right)b.classList.add("wrong");
+    pT.querySelector("#tF").innerHTML=`<div class="fact"><b>${ok?"Wahr!":"Gelogen!"}</b> ${f}</div>`;pT.querySelector("#tNext").hidden=false});
+  pT.querySelector("#tNext").onclick=()=>tf(order,i+1);
+}
+tf(shuffle(TF),0);
+
+/* ---------- Emoji-Rätsel ---------- */
+const EMO=[["👠🌰🌰🌰🐴","Drei Haselnüsse für Aschenbrödel"],["👦🏠✈️🦹🦹","Kevin – Allein zu Haus"],["💚😠🎄🐶","Der Grinch"],["🚂❄️🎅🔔","Der Polarexpress"],["👻👻👻💰👴","Eine Weihnachtsgeschichte"],["👦🎩🇬🇧👴","Der kleine Lord"],["🦌🔴👃","Rudolph mit der roten Nase"],["🐭👑🎄⚔️","Nussknacker und Mausekönig"],["👱‍♀️❄️🏰⛄","Die Eiskönigin"],["🧝📏🗽🎄","Buddy – Der Weihnachtself"],["👴🛁🎄✨","Weihnachten bei Hoppenstedts"],["👴🐈🎄❄️","Pettersson und Findus"],["🦌✈️🌌🛷","Niko – Reise zu den Polarlichtern"],["🍎✨👩‍⚕️🤴","Der magische Apfel"],["👧🧹🎅🕰️","Hexe Lilli rettet Weihnachten"],["🧸🍊🇬🇧☂️","Paddington"]];
+const emo=document.getElementById("emo");
+emo.innerHTML=shuffle(EMO).map(([e,a])=>`<button class="ecard"><span class="e" aria-hidden="true">${e}</span><span class="a">${a}</span><span class="prog">antippen zum Aufdecken</span></button>`).join("");
+emo.onclick=e=>{const c=e.target.closest(".ecard");if(c){c.classList.toggle("open");c.lastElementChild.textContent=c.classList.contains("open")?"":"antippen zum Aufdecken"}};
+
+/* ---------- Activity ---------- */
+const WORDS=["Weihnachtsmann steckt im Kamin fest","Rentier","Schneeballschlacht","Plätzchen backen","Geschenk einpacken","Lichterkette entwirren","Schlittschuh laufen","Weihnachtsbaum schmücken","Schneemann bauen","Adventskranz","Christkind","Glühwürmchen","Weihnachtsmarkt","Wunschzettel schreiben","Nussknacker","Stiefel putzen am Nikolaus","Schlittenfahren","Lebkuchenhaus","Engel","Krippenspiel","Kerze ausblasen","Socken als Geschenk bekommen","Pinguin","Eisbär","Zuckerstange","Weihnachtself bei der Arbeit","Tannenzapfen","Mistelzweig","Schneeflocke fangen","Bratapfel","Wichtel","Sternsinger","Ski fahren","Geschenke verstecken","Weihnachtslied singen","Rodelunfall","Zimtstern","Heiße Schokolade trinken","Schornstein","Polarlicht","Rudolph","Kevin allein zu Haus","Geschenk auspacken und enttäuscht sein","Dicke Winterjacke anziehen","Eiszapfen"];
+const MODES=["Erklären","Pantomime","Zeichnen"];
+const aW=document.getElementById("aWord"),aM=document.getElementById("aMode"),aArc=document.getElementById("aArc"),aT=document.getElementById("aT");
+let deck=shuffle(WORDS),timer=null,left=60,cur="";
+document.getElementById("aDraw").onclick=()=>{if(!deck.length)deck=shuffle(WORDS);cur=deck.pop();aW.textContent=cur;aM.textContent=MODES[Math.floor(Math.random()*3)];stop();left=60;drawT()};
+document.getElementById("aHide").onclick=()=>{aW.textContent=aW.textContent==="🎁 🎁 🎁"?cur||"Karte ziehen!":"🎁 🎁 🎁"};
+const drawT=()=>{aT.textContent=left;aArc.style.strokeDashoffset=276.5*(1-left/60)};
+const stop=()=>{clearInterval(timer);timer=null};
+let actx=null;
+const beep=()=>{try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.8);o.start();o.stop(actx.currentTime+.8)}catch(e){}};
+document.getElementById("aStart").onclick=()=>{if(timer)return;if(left<=0)left=60;try{actx=actx||new AudioContext()}catch(e){}
+  timer=setInterval(()=>{left--;drawT();if(left<=0){stop();beep();aW.textContent="⏰ Zeit um! Es war: "+cur}},1000)};
+drawT();
+
+/* ---------- Wichteln ---------- */
+const wN=document.getElementById("wNames"),wL=document.getElementById("wList"),wM=document.getElementById("wMsg"),box=document.getElementById("wBox");
+let pairs=[];
+try{const s=JSON.parse(localStorage.getItem("wk-wichtel")||"null");if(s){wN.value=s.names;pairs=s.pairs||[]}}catch(e){}
+const wSave=()=>{try{localStorage.setItem("wk-wichtel",JSON.stringify({names:wN.value,pairs}))}catch(e){}};
+function wDraw(){wL.innerHTML=pairs.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${!!p.seen}">${p.seen?"✓ ":""}</button>`).join("");
+  wL.querySelectorAll("button").forEach(b=>b.append(pairs[b.dataset.i].a));
+  wM.textContent=pairs.length?"Ausgelost! Jedes Kind tippt auf seinen eigenen Namen.":""}
+document.getElementById("wGo").onclick=()=>{
+  const names=[...new Set(wN.value.split("\n").map(s=>s.trim()).filter(Boolean))];
+  if(names.length<3){wM.textContent="Bitte mindestens drei Namen eintragen.";return}
+  const s=shuffle(names);pairs=s.map((a,i)=>({a,b:s[(i+1)%s.length],seen:false}));pairs=shuffle(pairs);wSave();wDraw()};
+document.getElementById("wClear").onclick=()=>{wN.value="";pairs=[];wSave();wDraw()};
+wL.onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=pairs[b.dataset.i];
+  document.getElementById("wWho").textContent=p.a+", du beschenkst:";document.getElementById("wGift").textContent="🎁 "+p.b;box.hidden=false;p.seen=true;wSave();wDraw();document.getElementById("wClose").focus()};
+document.getElementById("wClose").onclick=()=>{box.hidden=true};
+wDraw();
+}
+</script>
+</body>
+</html>
