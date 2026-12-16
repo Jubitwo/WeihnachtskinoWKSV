@@ -3,11 +3,20 @@
 Eine weihnachtliche Webseite für das Kollegium und die Klassen:
 
 - **Filmprogramm** – 28 Weihnachtsfilme, Märchen und Familienfilme, die kostenlos in der ARD Mediathek, der ZDF Mediathek und bei KiKA laufen. Filter nach Zielgruppe (Grundschule & Kl. 5/6, Kl. 7–10, Kollegium), Sender und „jetzt online“. Jede Karte zeigt automatisch, ob der Film schon online ist, ab wann er kommt oder bis wann er verfügbar ist.
-- **Weihnachtsquiz** – 4 Runden à 8 Fragen (Weihnachten weltweit, Bräuche & Geschichte, Natur & Wissenschaft, Film & Fernsehen) plus „Bunte Mischung“.
-- **Wahr oder gelogen?** – 14 Aussagen zum Abstimmen mit Auflösung.
-- **Emoji-Filmrätsel** – 16 Weihnachtsfilme in Emojis.
-- **Weihnachts-Activity** – Erklären, Pantomime oder Zeichnen mit 60-Sekunden-Timer.
-- **Punktetafel** für 2–4 Teams, gilt für alle Spiele.
+- **Spieleabteilung** für Beamer/Smartboard, die Lehrkraft ist Spielleitung:
+  - Stundenablauf: Vorschlag für eine 45-Minuten-Weihnachtsstunde
+  - Weihnachtsquiz: 4 Runden à 8 Fragen plus „Bunte Mischung“
+  - Glücksrad mit Aufgaben für Teams (inkl. Quizfragen und Buchstabensalat)
+  - Weihnachts-Tabu mit 60-Sekunden-Runden
+  - Kim-Spiel „Was fehlt am Baum?“ in drei Stufen
+  - Memory für Teams (Karten mit Koordinaten zum Ansagen)
+  - Buchstabensalat mit Tipps
+  - Flockenzähler (Schätzspiel)
+  - Einfrieren! – Stopptanz mit Musik
+  - Weihnachts-Bingo mit Zettel und Stift
+  - Wahr oder gelogen?, Emoji-Filmrätsel, Activity
+- **Punktetafel** für 2–4 Teams mit „Team ist dran“-Anzeige, gilt für alle Spiele; Vollbild-Knopf für den Beamer.
+- **Hintergrundmusik** zum Ein- und Ausschalten (unten rechts): Stille Nacht, Jingle Bells, We Wish You a Merry Christmas – live im Browser gespielt, mit Lautstärkeregler.
 - **Wichtel-Auslosung** – Namen eingeben, jedes Kind sieht geheim, wen es beschenkt.
 
 Alles steckt in einer einzigen Datei (`index.html`) – kein Build, keine Abhängigkeiten.
@@ -37,7 +46,7 @@ In `index.html` steht oben im Skript die Liste `FILMS`. Ein Eintrag sieht so aus
 - `from` / `until`: Abrufzeitraum (optional); `ok:true` = Verfügbarkeit geprüft
 - `url`: direkter Link (optional). Ohne `url` öffnet der Button die Suche in der Mediathek – das funktioniert auch dann, wenn sich die Adresse eines Films ändert.
 
-Fragen für Quiz und „Wahr oder gelogen?“ stehen in `QUIZ` und `TF`, die Activity-Begriffe in `WORDS`.
+Fragen für Quiz und „Wahr oder gelogen?“ stehen in `QUIZ` und `TF`, die Activity-Begriffe in `WORDS`, die übrigen Spielinhalte in `WHEEL`, `TABU`, `SALAT`, `BINGO`, `POSES` und `ORN`.
 
 ## Hinweise
 
